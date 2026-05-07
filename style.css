@@ -1,0 +1,717 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ffd6e8,
+        #d6ecff,
+        #ffeabf
+    );
+
+    position: relative;
+}
+
+/* Soft Animated Background */
+
+.background{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(10px);
+}
+
+/* Main Container */
+
+.container{
+    position: relative;
+    text-align: center;
+    z-index: 2;
+}
+
+/* Panda */
+
+.panda{
+
+    width: 430px;
+    max-width: 85vw;
+
+    animation:
+        pandaFloat 4s ease-in-out infinite,
+        pandaTilt 3s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            0 18px 30px rgba(0,0,0,0.18)
+        );
+
+    user-select: none;
+}
+
+/* Panda Floating Animation */
+
+@keyframes pandaFloat{
+
+    0%{
+        transform:
+            translateY(0px);
+    }
+
+    50%{
+        transform:
+            translateY(-18px);
+    }
+
+    100%{
+        transform:
+            translateY(0px);
+    }
+
+}
+
+@keyframes pandaTilt{
+
+    0%{
+        rotate: -2deg;
+    }
+
+    50%{
+        rotate: 2deg;
+    }
+
+    100%{
+        rotate: -2deg;
+    }
+
+}
+/* Question */
+
+.question{
+    margin-top: 20px;
+
+    font-size: 2.5rem;
+    color: #444;
+
+    text-shadow: 2px 2px 10px rgba(255,255,255,0.6);
+}
+
+/* Reaction Text */
+
+.reaction{
+
+    position: fixed;
+
+    top: 20%;
+    left: 65%;
+
+    padding: 16px 24px;
+
+    background:
+        rgba(255,255,255,0.28);
+
+    backdrop-filter: blur(18px);
+
+    border:
+        1px solid rgba(255,255,255,0.4);
+
+    border-radius: 24px;
+
+    color: #444;
+
+    font-size: 1rem;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.08);
+
+    z-index: 20;
+
+    transition:
+        all 0.5s ease;
+}
+
+/* Buttons Container */
+
+.buttons{
+    margin-top: 35px;
+
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+
+    position: relative;
+}
+
+/* General Button Style */
+
+button{
+    border: none;
+    outline: none;
+
+    padding: 16px 34px;
+
+    font-size: 1.2rem;
+    font-weight: bold;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* YES BUTTON */
+
+#yesBtn{
+
+    background:
+        linear-gradient(
+            145deg,
+            #ff5fa2,
+            #ff94c2
+        );
+
+    color: white;
+
+    padding: 20px 42px;
+
+    border-radius: 999px;
+
+    font-size: 1.5rem;
+    font-weight: bold;
+
+    border: none;
+
+    cursor: pointer;
+
+    position: relative;
+
+    box-shadow:
+        0 10px 30px rgba(255,105,180,0.35),
+        inset 0 2px 8px rgba(255,255,255,0.35);
+
+    transition: all 0.3s ease;
+}
+
+/* Glossy Shine */
+
+#yesBtn::before{
+
+    content: "";
+
+    position: absolute;
+
+    top: 8px;
+    left: 15px;
+
+    width: 70%;
+    height: 35%;
+
+    background:
+        rgba(255,255,255,0.35);
+
+    border-radius: 999px;
+
+    filter: blur(2px);
+}
+
+/* Hover */
+
+#yesBtn:hover{
+    transform: scale(1.08);
+
+    box-shadow:
+        0 15px 35px rgba(255,105,180,0.5);
+}
+
+/* NO BUTTON */
+
+#noBtn{
+
+    background:
+        rgba(255,255,255,0.45);
+
+    backdrop-filter: blur(16px);
+
+    border:
+        1px solid rgba(255,255,255,0.4);
+
+    color: #444;
+
+    padding: 18px 36px;
+
+    border-radius: 999px;
+
+    font-size: 1.3rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    position: relative;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.08);
+
+    transition:
+        all 0.25s ease;
+}
+
+#noBtn:hover{
+    transform: scale(1.05);
+}
+
+/* Floating Hearts Placeholder */
+
+.hearts{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+@keyframes bubbleFloat{
+
+    0%{
+        transform: translateY(0px);
+    }
+
+    50%{
+        transform: translateY(-10px);
+    }
+
+    100%{
+        transform: translateY(0px);
+    }
+
+}
+.kiss-heart{
+
+    position: fixed;
+
+    font-size: 2rem;
+
+    pointer-events: none;
+
+    animation:
+        kissFloat 2s ease-out forwards;
+
+    z-index: 999;
+}
+
+/* Heart Animation */
+
+@keyframes kissFloat{
+
+    0%{
+        opacity: 1;
+
+        transform:
+            translateY(0px)
+            scale(0.7);
+    }
+
+    50%{
+        opacity: 1;
+
+        transform:
+            translateY(-80px)
+            scale(1.2);
+    }
+
+    100%{
+        opacity: 0;
+
+        transform:
+            translateY(-160px)
+            scale(0.5);
+    }
+
+}
+/* Panda Reaction */
+
+.panda-react{
+
+    animation:
+        pandaExcited 0.3s ease;
+}
+
+@keyframes pandaExcited{
+
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.08)
+                   rotate(4deg);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+
+}
+/* Bamboo Falling Container */
+
+.bamboo-container{
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+/* Single Bamboo */
+
+.bamboo{
+
+    position: absolute;
+
+    top: -50px;
+
+    font-size: 1.8rem;
+
+    opacity: 0.7;
+
+    animation:
+        bambooFall linear forwards;
+}
+
+/* Falling Animation */
+
+@keyframes bambooFall{
+
+    0%{
+        transform:
+            translateY(-50px)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10%{
+        opacity: 0.7;
+    }
+
+    100%{
+        transform:
+            translateY(110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+
+}
+/* Screen Fade Transition */
+
+.fade-out{
+
+    animation:
+        fadeOutScreen 1.5s ease forwards;
+}
+
+@keyframes fadeOutScreen{
+
+    0%{
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0px);
+    }
+
+    100%{
+        opacity: 0;
+        transform: scale(1.1);
+        filter: blur(10px);
+    }
+
+}
+/* ========================= */
+/* REVEAL SECTION */
+/* ========================= */
+
+#revealSection{
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity 2s ease;
+
+    z-index: 999;
+}
+
+/* Active Reveal */
+
+#revealSection.active{
+
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Cosmic Background */
+
+.cosmic-bg{
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        url("background.png");
+
+    background-size: cover;
+    background-position: center;
+
+    animation:
+        cosmicZoom 18s ease-in-out infinite alternate;
+
+    transform: scale(1.05);
+}
+
+/* Overlay */
+
+.cosmic-overlay{
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,0.08),
+            rgba(0,0,0,0.55)
+        );
+}
+
+/* Girl Image */
+
+.reveal-girl{
+
+    position: absolute;
+
+    bottom: -10px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    height: 92vh;
+
+    animation:
+        girlFloat 5s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            0 0 40px rgba(255,255,255,0.2)
+        );
+
+    z-index: 5;
+}
+
+/* Reveal Text */
+
+.reveal-text{
+
+    position: absolute;
+
+    top: 8%;
+
+    width: 100%;
+
+    text-align: center;
+    font-style: italic;
+    font-family: "Georgia", serif;
+
+    font-size: 3.4rem;
+
+    font-weight: 300;
+
+    color:
+        #ffd6ff;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 12px rgba(255,214,255,0.8),
+        0 0 30px rgba(255,180,255,0.45);
+
+   opacity: 1;
+
+animation:
+    textDrop 2.8s ease forwards;
+
+    z-index: 10;
+}
+
+/* Cosmic Sparkles */
+
+.cosmic-sparkle{
+
+    position: fixed;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,1),
+            rgba(255,180,255,0.8),
+            transparent
+        );
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    filter:
+        blur(1px);
+
+    animation:
+        sparkleRise 1.6s ease-out forwards;
+}
+
+/* Background Zoom */
+
+@keyframes cosmicZoom{
+
+    0%{
+        transform: scale(1.05);
+    }
+
+    100%{
+        transform: scale(1.12);
+    }
+
+}
+
+/* Girl Floating */
+
+@keyframes girlFloat{
+
+    0%{
+        transform:
+            translateX(-50%)
+            translateY(0px);
+    }
+
+    50%{
+        transform:
+            translateX(-50%)
+            translateY(-15px);
+    }
+
+    100%{
+        transform:
+            translateX(-50%)
+            translateY(0px);
+    }
+
+}
+
+/* Text Animation */
+
+@keyframes revealText{
+
+    from{
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0px);
+    }
+
+}
+
+/* Sparkle Rise */
+@keyframes sparkleRise{
+
+    0%{
+
+        opacity: 1;
+
+        transform:
+            translateY(0px)
+            translateX(0px)
+            scale(0.5);
+    }
+
+    100%{
+
+        opacity: 0;
+
+        transform:
+            translateY(-120px)
+            translateX(var(--driftX))
+            scale(1.8);
+    }
+
+}
+/* Text Falling Animation */
+
+@keyframes textDrop{
+
+    0%{
+        opacity: 0;
+
+        transform:
+            translateY(-120px)
+            scale(0.8);
+
+        filter: blur(10px);
+    }
+
+    60%{
+        opacity: 1;
+
+        transform:
+            translateY(30px)
+            scale(1.05);
+
+        filter: blur(0px);
+    }
+
+    100%{
+        opacity: 1;
+
+        transform:
+            translateY(0px)
+            scale(1);
+    }
+
+}
